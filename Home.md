@@ -1,6 +1,7 @@
 Compute the Adaptive Common Spatio-Temporal Pattern Filter (ACSTP) from the
 continuous recording EEG.
-!(https://github.com/lkorczowski/acstp/blob/master/pic/1output.PNG)
+
+![Example of blinks removal on ERP) (https://github.com/lkorczowski/acstp/blob/master/pic/1output.PNG)
 # INTRODUCTION :
 ### Features (effects):
 -Regression-based trials averaging (reduce the effect of overlapping ERP)  
