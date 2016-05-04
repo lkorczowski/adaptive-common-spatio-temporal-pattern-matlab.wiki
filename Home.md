@@ -1,5 +1,5 @@
-Compute the Adaptive Common Spatio-Temporal Pattern Filter (ACSTP) from the
-continuous recording EEG.
+Remove artifacts from Event-Related Potential with Adaptive Common Spatio-Temporal Pattern Filter (ACSTP) from
+continuous EEG recordings.
 
 ![Example of blinks removal on ERP](https://github.com/lkorczowski/acstp/blob/master/pic/1output.PNG)
 # INTRODUCTION :
