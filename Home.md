@@ -1,6 +1,6 @@
 Compute the Adaptive Common Spatio-Temporal Pattern Filter (ACSTP) from the
 continuous recording EEG.
-
+!(
 # INTRODUCTION :
 ### Features (effects):
 -Regression-based trials averaging (reduce the effect of overlapping ERP)  
