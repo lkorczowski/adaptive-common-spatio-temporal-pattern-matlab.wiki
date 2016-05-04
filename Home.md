@@ -34,3 +34,17 @@ waves. Unfortunately, this method heavely relies on empirical covariance
 matrices and low-frequencies implies often ill-conditionned
 covariances matrices on short epochs. The ACSTP has shown succesful
 results on zero-phase distorsion band-pass filtered data between [0.5-30] Hz.  
+
+# Installation
+## Required
+-Matlab 2011b or above
+## Step
+-download the last snapshot  
+-put in any folder  
+-run the installer.m (tested on windows)  
+
+# Tutorial
+-a detailed Matlab tutorial is available : script_ACSTP_test.m with a pre-processed toy dataset EEG_ex.mat.  
+
+# Troubleshooting
+-please sent an email at louis[dot]korczowski[at]gmail[dot]com with the detailed Matlab error.
