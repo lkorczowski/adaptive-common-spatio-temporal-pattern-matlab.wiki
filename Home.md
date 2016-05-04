@@ -2,7 +2,7 @@ Compute the Adaptive Common Spatio-Temporal Pattern Filter (ACSTP) from the
 continuous recording EEG.
 
 # INTRODUCTION :
-## Features (effects):
+### Features (effects):
 -Regression-based trials averaging (reduce the effect of overlapping ERP)  
 -Automatic Subspace reduction (find the best subspace to reject the
 artifacts while keeping the maximum of useful information)  
@@ -10,7 +10,7 @@ artifacts while keeping the maximum of useful information)
 -Automatic Trial Weighting (Amplitude correction and rejection of high-energy
 trials often related to artefacts)  
 
-## Results :
+### Results :
 -less trials required to have a clean ERP estimation  
 -removal of artifacts such as EMG, EOG, blink, ... that could have distorded the
 real shape of the ERP with the standard Arithmetic Ensemble Average (AEA).  
@@ -18,11 +18,11 @@ real shape of the ERP with the standard Arithmetic Ensemble Average (AEA).
 ratio of the evoked potential(s) according to some user-defined masks
 (see below).  
 
-## Critical parameters required from the user and information :
+### Critical parameters required from the user and information :
 -a well-chosen temporal mask for the evoked potential of interest  
 -a well-chosen spatial mask for the evoked potential of interest  
 
-## Actual limitations and advice :
+### Actual limitations and advice :
 -while the code was heavely tested by the authors, it is still an ongoing
 work and bugs will happen. Please contact us if you have troubles to make
 it works for your data. (louis.korczowski@gmail.com)  
@@ -36,9 +36,9 @@ covariances matrices on short epochs. The ACSTP has shown succesful
 results on zero-phase distorsion band-pass filtered data between [0.5-30] Hz.  
 
 # Installation
-## Required
+### Required
 -Matlab 2011b or above
-## Step
+### Steps
 -download the last snapshot  
 -put in any folder  
 -run the installer.m (tested on windows)  
