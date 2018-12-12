@@ -2,7 +2,7 @@ Remove artifacts from Event-Related Potentials (ERPs) with Adaptive Common Spati
 continuous EEG recordings.
 
 ![Example of blinks removal on ERP](https://github.com/lkorczowski/acstp/blob/master/pic/1output.PNG)
-# INTRODUCTION :
+# About ACSTP:
 ### Features (effects):
 -Regression-based trials averaging (reduce the effect of overlapping ERP)  
 -Automatic Subspace reduction (find the best subspace to reject the
@@ -44,8 +44,17 @@ results on zero-phase distorsion band-pass filtered data between [0.5-30] Hz.
 -put in any folder  
 -run the installer.m (tested on windows)  
 
-# Tutorial
+### Tutorial
 -a detailed Matlab tutorial is available : script_ACSTP_test.m with a pre-processed toy dataset EEG_ex.mat.  
 
-# Troubleshooting
--please sent an email at louis[dot]korczowski[at]gmail[dot]com with the detailed Matlab error.
+### Troubleshooting
+-please open in issue on GitHub with the detailed Matlab error.
+
+# To cite
+If you use the code, please cite (the methods are described in details inside the paper):
+Marco Congedo, Louis Korczowski, Arnaud Delorme, Fernando Lopes da Silva. Spatio-temporal
+common pattern: A companion method for ERP analysis in the time domain. Journal of Neuroscience
+Methods, Elsevier, 2016, 267, pp.74-88. <10.1016/j.jneumeth.2016.04.008>. <hal-01343026>
+  
+  Download the pdf
+  https://hal.archives-ouvertes.fr/hal-01343026/document
