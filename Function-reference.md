@@ -18,7 +18,7 @@ Both inputs are required. See [Known issues](FAQ-and-troubleshooting#known-issue
 | `Trigger` | samples × 1 | zeros, with a non-zero value at the **first sample of each epoch**. Only the positions are used. You can also give a vector of sample indices, one per epoch: ACSTP then converts it and warns. |
 | `EpochClass` | epochs × 1 | class label of each epoch, in the order of `Trigger` (e.g. 0 = non-target, 1 = target) |
 | `NoiseTrigger` *(optional)* | samples × 1, or indices | epoch onsets used **only** for the noise covariances (1.12). Default: the same as `Trigger`. |
-| `ElectrodesName` *(optional)* | 1 × channels cell | electrode labels, used in figures |
+| `ElectrodesName` *(optional)* | 1 × channels cell | electrode labels, used in figures. Required by `ACSTPshow(...,3)`. |
 
 Epochs start **at** the trigger: there is no pre-stimulus window. If you want a baseline period, move the triggers earlier and widen `Epoch_size` and `Mask_Time` to match (a comment in the code suggests this).
 
@@ -27,10 +27,10 @@ Epochs start **at** the trigger: there is no pre-stimulus window. If you want a 
 | Field | Default | Meaning |
 |---|---|---|
 | `Epoch_size` | **required** | epoch length `T` in samples. It must be larger than the number of channels. |
-| `LatencyCorr_max` | `0` | maximum time shift `E` in samples (±). `0` turns latency correction off. Every trigger must be at least `E` samples away from the start and the end of the recording. |
+| `LatencyCorr_max` | `0` | maximum time shift `E` in samples (±). `0` turns latency correction off. Each trigger sample `t` must satisfy `t > E` and `t + Epoch_size − 1 + E ≤` number of samples, with `E` = `LatencyCorr_max` (otherwise ERROR5/ERROR6). |
 | `Mask_Electrodes` | all channels | channel indices of the mask. Used to choose `P_z` and in latency correction. |
 | `Mask_Time` | `1:Epoch_size` | sample indices (within the epoch) of the mask |
-| `SubspaceDim` | `N:-1:N/2` | candidate subspace dimensions, **in decreasing order**, each between 1 and N. Use one value to fix `P_z`, or three or more to let ACSTP choose (see [Known issues](FAQ-and-troubleshooting#known-issues) about exactly two values). |
+| `SubspaceDim` | `N:-1:N/2` | candidate subspace dimensions, **in decreasing order**, each between 1 and N. Use one value to fix `P_z`, or four or more to let ACSTP choose (with three, the middle value is always taken). See [Known issues](FAQ-and-troubleshooting#known-issues) about exactly two values. |
 | `MaxIterLatency` | `10` | maximum number of latency iterations |
 | `computeClassLat` | all classes | the classes whose latencies are estimated. Latency correction is the slowest step, so skip the classes that don't need it. |
 | `Weights` | `true` | `true`: estimate weights (1.16). `false`: all weights are 1. A K × 1 vector: use these weights as given (ACSTP warns). |
@@ -51,7 +51,7 @@ Epochs start **at** the trigger: there is no pre-stimulus window. If you want a 
 | `fullBs`, `fullBt`, `fullAs`, `fullAt` | the same, keeping all components (used for display, e.g. topoplots) |
 | `BestPz` | chosen subspace dimension per class |
 | `PzSNR` | the mask SNR for every tested `SubspaceDim` (last class), after 3-point smoothing and subtraction of its minimum (raw if only one value is tested) |
-| `Weights` | K × 1 weights `σ_k` (mean 1 within each class) |
+| `Weights` | 1 × K weights `σ_k` (mean 1 within each class); a K × 1 column of ones when `Weights = false` |
 | `Latency` | K × 1 time shifts `τ_k` in samples (0 when not estimated) |
 | `Class` | sorted class labels: the order of the 3rd dimension and of the cells |
 

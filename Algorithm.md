@@ -6,6 +6,9 @@ This page explains why ACSTP exists, the model and every step of the algorithm w
 
 ## Why ACSTP
 
+![Target (TA) and non-target (NT) ensemble averages of four subjects: arithmetic average (white) vs. ACSTP (grey)](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig2_ensemble_averages.png)
+*Paper, Fig. 2. Arithmetic ensemble average (AEA, white panels) and ACSTP estimate (grey panels; the chosen subspace dimension is in brackets) of 80 target (top) and 400 non-target (bottom) sweeps for four subjects. The eye artifacts that survive averaging in subjects 8 and 10 (Fp1, Fp2) are removed by ACSTP. For clean subjects (7, 11) the two estimates are close. The shaded plots are the global field power.*
+
 The ERP is usually estimated as the arithmetic mean of the sweeps (epochs) time-locked to the event. A single-sweep ERP is a few µV, while the ongoing EEG and artifacts are tens of µV, so the AEA:
 
 - needs **many sweeps**, or a careful **manual rejection** of sweeps with artifacts;
@@ -117,7 +120,7 @@ In the code: `Xhat(:,:,k) = As{c}*Bs{c}'*W(k)*X(:,:,k)*Bt{c}*At{c}'`, where `X(:
 | `A_z` | `As{z}` | N × P_z | spatial patterns (scalp maps) |
 | `E_z` | `At{z}` | T × P_z | temporal patterns (time courses) |
 | `P_z` | `BestPz(z)` | scalar | subspace dimension |
-| `σ_zk` | `Weights(k)` | K × 1 | sweep weights |
+| `σ_zk` | `Weights(k)` | 1 × K | sweep weights |
 | `τ_zk` | `Latency(k)` | K × 1 | sweep time shifts (samples) |
 | `Q̂_z` | `EAcstp(:,:,z)` | N × T | filtered ensemble average |
 | `ϒ_z` (mask) | `Mask_Electrodes` × `Mask_Time` | — | spatio-temporal mask |
@@ -191,6 +194,8 @@ Data: 24 subjects, Brain Invaders P300 odd-ball (80 target and 400 non-target fl
 ![Spatial and temporal CSTP patterns for four subjects](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig4_cstp_patterns.png)
 *Paper, Fig. 4. The 16 temporal patterns (columns of `E`, time series) and spatial patterns (columns of `A`, scalp maps normalized to their maximum) for subjects 8, 10, 7 and 11. For subject 8, `P_z = 14`, so components 15–16 (very slow drifts) are removed. For subject 10, `P_z = 13`, so components 14–16 are removed; they peak at the frontal pole and are most likely eye-related.*
 
+*Note: the paper's text (and Fig. 3) give `P_z` = 14 for subject 8 and 13 for subject 10, while the panel titles of Fig. 2 read ACSTP(15) and ACSTP(14) for their target class.*
+
 ![Bootstrap RMSE of AEA and ACSTP for all subjects](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig5_bootstrap_rmse.png)
 *Paper, Fig. 5. Variability of the estimators: mean and 3 SD of the RMSE over 600 bootstrap resamples, by bootstrap sample size (target: 40 down to 4 sweeps; non-target: 200 down to 20). Dark grey = AEA, light grey = ACSTP. Asterisk = significant difference (paired t-test, FDR q = 0.05). ACSTP has a lower RMSE in all subjects, and the gap grows as fewer sweeps are used.*
 
@@ -202,10 +207,11 @@ Data: 24 subjects, Brain Invaders P300 odd-ball (80 target and 400 non-target fl
 These come from reading `lib/ACSTP.m` next to the paper. Nothing was run, because no MATLAB licence was available.
 
 - **Whitening threshold.** The paper keeps the eigenvalues larger than `λ₁(C_(S))/10⁶` (CSTP box; "one million times smaller" in Appendix B). The code keeps the leading eigenvectors until their cumulative eigenvalue sum reaches `(1 − 10⁻¹²)` of the total, separately for space and time.
-- **Candidate subspace dimensions.** The paper scans `p = 2…N` and chooses in `{3,…,N−1}`. The code scans only the values in `SubspaceDim` (default `N` down to `N/2`). When the list has three or more values, it never picks the first or the last one.
-- **SNR used for `P_z`.** The paper uses the ratio of *squared* Frobenius norms (1.15). The code (`best_Pz`) uses the ratio of the norms themselves, so the 66 % threshold applies to the square root of the paper's SNR. Normalization: the paper uses `(SNR − min)/max`, while the code subtracts the minimum only. The threshold is relative, so this second difference has no effect.
+- **Candidate subspace dimensions.** The paper scans `p = 2…N` and chooses in `{3,…,N−1}`. The code scans only the values in `SubspaceDim` (default `N` down to `N/2`). When the list has three or more values, it never picks the first or the last one; with exactly three it always takes the middle one (`findpeaks` only runs for more than three).
+- **SNR used for `P_z`.** The paper uses the ratio of *squared* Frobenius norms (1.15). The code (`best_Pz`) uses the ratio of the norms themselves, so the 66 % threshold applies to the square root of the paper's SNR. The threshold is also taken relative to the largest SNR among the inner values of the list, not the global maximum. Normalization: the paper uses `(SNR − min)/max`, while the code subtracts the minimum only. The threshold is relative, so this second difference has no effect.
 - **Fallback for `P_z`.** If there is no valid local maximum, the paper sets `P_z = N − 1`. The code takes the maximum of the smoothed SNR over the inner values of the list.
 - **Latency search range.** The paper evaluates shifts in `{−E−1,…,E+1}` so that a peak at `±E` can be detected. The code evaluates `−E…E`, and `findpeaks` cannot return an end point, so shifts of exactly `±E` are never chosen.
+- **Latency threshold.** The paper's "valid local maximum" uses 66 % of the global maximum. In `LatencyEstimation` the 66 % is relative to the highest peak of the (min-subtracted) covariance curve.
 - **Latency mask.** The paper applies the mask (optionally) to both the leave-one-out average and the lagged sweep. The code masks only the lagged sweep. The leave-one-out average is computed from the current, already-shifted, weighted sweeps, without a mask.
 - **Latency stopping rule.** The paper stops when `Σ_k |τ_zk| < E`, or after `i` iterations (suggested `i = 2E`). The code stops after at least two iterations when `mean_k |τ_new − τ_old| < E / K₁`, where `K₁` is the number of epochs whose label is non-zero, or after `MaxIterLatency` iterations (default 10).
 - **Noise covariances.** These match (1.12): `cov` of each original, unweighted, unshifted epoch, averaged over all classes. The code also lets you use other segments (`EEG.NoiseTrigger`). The paper recommends random EEG segments when there are few sweeps (about 40 s of EEG is enough).
