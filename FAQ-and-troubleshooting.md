@@ -1,6 +1,6 @@
 # FAQ and troubleshooting
 
-These answers come from reading the code. The authors list known limitations in the code comments. For anything else, open a [GitHub issue](https://github.com/lkorczowski/acstp/issues) with the full MATLAB error message.
+These answers come from reading the code. The authors list known limitations in the code comments. For anything else, open a [GitHub issue](https://github.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/issues) with the full MATLAB error message.
 
 ## Frequently asked questions
 

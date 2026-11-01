@@ -9,7 +9,7 @@ In one call, `ACSTP`:
 - corrects the **latency jitter** of each sweep (improved Woody method);
 - **weights each sweep** by an SNR estimate, which down-weights the sweeps hit by artifacts.
 
-![ACSTPshow output on the toy dataset: AEA vs ACSTP for target (blue) and non-target (red)](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/1output.PNG)
+![ACSTPshow output on the toy dataset: AEA vs ACSTP for target (blue) and non-target (red)](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/1output.PNG)
 *`ACSTPshow` on the toy dataset `EEG_ex.mat`: arithmetic average (AEA) vs. ACSTP, target (blue), non-target (red), and their difference. The blink near 550 ms at FP1/FP2 in the target AEA is removed by ACSTP.*
 
 ## Where to go
@@ -61,4 +61,4 @@ If you use the code, please cite:
 }
 ```
 
-Code by Louis Korczowski (GIPSA-lab, Grenoble), 2015–2016. Contact: louis.korczowski@gmail.com. Issues and questions: [GitHub issues](https://github.com/lkorczowski/acstp/issues).
+Code by Louis Korczowski (GIPSA-lab, Grenoble), 2015–2016. Contact: louis.korczowski@gmail.com. Issues and questions: [GitHub issues](https://github.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/issues).

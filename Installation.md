@@ -12,7 +12,7 @@
 **Install**
 
 ```matlab
-% 1. download or clone https://github.com/lkorczowski/acstp
+% 1. download or clone https://github.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab
 % 2. in MATLAB, from the repository folder:
 installer        % adds the repository root, data/ and lib/ (with subfolders) to the path
 ```
@@ -40,5 +40,5 @@ figure; ACSTPshow(EEG, opt, ACSTPfilter, 2)  % latency and weight histograms
 
 This is what `tutorial/script_ACSTP_test.m` does. [Tutorial](Tutorial) explains each line. The figure below was produced by the author with `ACSTPshow` on this dataset:
 
-![ACSTPshow output on EEG_ex.mat: AEA vs ACSTP for target (blue) and non-target (red), and TA-NT difference](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/1output.PNG)
+![ACSTPshow output on EEG_ex.mat: AEA vs ACSTP for target (blue) and non-target (red), and TA-NT difference](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/1output.PNG)
 *`ACSTPshow(EEG, ACSTPoptions, ACSTPfilter)` on `EEG_ex.mat` (author's figure, `pic/1output.PNG`). Columns: AEA, ACSTP (chosen P_z in brackets), AEA TA−NT, ACSTP TA−NT. Blue = target, red = non-target. The blink around 550 ms at FP1/FP2 in the target AEA is gone in the ACSTP estimate. Bottom: global field power.*

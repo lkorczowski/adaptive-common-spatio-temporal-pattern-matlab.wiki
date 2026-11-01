@@ -6,7 +6,7 @@ This page explains why ACSTP exists, the model and every step of the algorithm w
 
 ## Why ACSTP
 
-![Target (TA) and non-target (NT) ensemble averages of four subjects: arithmetic average (white) vs. ACSTP (grey)](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig2_ensemble_averages.png)
+![Target (TA) and non-target (NT) ensemble averages of four subjects: arithmetic average (white) vs. ACSTP (grey)](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/fig2_ensemble_averages.png)
 *Paper, Fig. 2. Arithmetic ensemble average (AEA, white panels) and ACSTP estimate (grey panels; the chosen subspace dimension is in brackets) of 80 target (top) and 400 non-target (bottom) sweeps for four subjects. The eye artifacts that survive averaging in subjects 8 and 10 (Fp1, Fp2) are removed by ACSTP. For clean subjects (7, 11) the two estimates are close. The shaded plots are the global field power.*
 
 The ERP is usually estimated as the arithmetic mean of the sweeps (epochs) time-locked to the event. A single-sweep ERP is a few µV, while the ongoing EEG and artifacts are tens of µV, so the AEA:
@@ -99,7 +99,7 @@ A_z = G_{(S)}\tilde\Pi_z,\quad E_z = G_{(T)}\tilde\Xi_z \qquad (1.23)
 
 `B_z` (N × P_z) holds spatial filters and `D_z` (T × P_z) temporal filters. `A_z` and `E_z` are the matching spatial and temporal patterns, with `B_zᵀA_z = D_zᵀE_z = I`. This solves the bilinear SNR maximization (1.14) in closed form, without iterations. Without the whitening it would be a plain bilinear PCA.
 
-![CSTP algorithm box from the paper](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/cstp_algorithm_box.png)
+![CSTP algorithm box from the paper](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/cstp_algorithm_box.png)
 *Paper, CSTP algorithm box (Section 1.2.8).*
 
 **Filtered estimates.** The ACSTP ensemble average and the single-sweep estimates are
@@ -135,7 +135,7 @@ In the code: `Xhat(:,:,k) = As{c}*Bs{c}'*W(k)*X(:,:,k)*Bt{c}*At{c}'`, where `X(:
 
 The curve is smoothed with a 3-point moving average. `P_z` is the **highest** `p` at a local maximum that reaches at least 66 % of the global maximum (a "valid local maximum").
 
-![Smoothed normalized SNR vs. subspace dimension for four subjects](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig3_subspace_selection.png)
+![Smoothed normalized SNR vs. subspace dimension for four subjects](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/fig3_subspace_selection.png)
 *Paper, Fig. 3. Smoothed, normalized SNR (1.15) as a function of the subspace dimension for subjects 8, 10, 7 and 11. Dashed line: 66 % threshold. Cross: absolute maximum. Circle: the chosen value (the highest valid local maximum).*
 
 ### 5. Sweep weights
@@ -174,7 +174,7 @@ For every candidate subspace dimension `p`:
 
 Then pick `P_z` from the `SNR(p)` curve and return the step-4 filters, weights and time shifts for that `P_z`.
 
-![ACSTP algorithm box from the paper](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/acstp_algorithm_box.png)
+![ACSTP algorithm box from the paper](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/acstp_algorithm_box.png)
 *Paper, ACSTP algorithm box (Section 1.2.12).*
 
 ## Results reported in the paper
@@ -191,15 +191,15 @@ Data: 24 subjects, Brain Invaders P300 odd-ball (80 target and 400 non-target fl
 
 *(Paper, Table 1. The table says F3/F4, while the electrode list in the text says F5/F6.)*
 
-![Spatial and temporal CSTP patterns for four subjects](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig4_cstp_patterns.png)
+![Spatial and temporal CSTP patterns for four subjects](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/fig4_cstp_patterns.png)
 *Paper, Fig. 4. The 16 temporal patterns (columns of `E`, time series) and spatial patterns (columns of `A`, scalp maps normalized to their maximum) for subjects 8, 10, 7 and 11. For subject 8, `P_z = 14`, so components 15–16 (very slow drifts) are removed. For subject 10, `P_z = 13`, so components 14–16 are removed; they peak at the frontal pole and are most likely eye-related.*
 
 *Note: the paper's text (and Fig. 3) give `P_z` = 14 for subject 8 and 13 for subject 10, while the panel titles of Fig. 2 read ACSTP(15) and ACSTP(14) for their target class.*
 
-![Bootstrap RMSE of AEA and ACSTP for all subjects](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig5_bootstrap_rmse.png)
+![Bootstrap RMSE of AEA and ACSTP for all subjects](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/fig5_bootstrap_rmse.png)
 *Paper, Fig. 5. Variability of the estimators: mean and 3 SD of the RMSE over 600 bootstrap resamples, by bootstrap sample size (target: 40 down to 4 sweeps; non-target: 200 down to 20). Dark grey = AEA, light grey = ACSTP. Asterisk = significant difference (paired t-test, FDR q = 0.05). ACSTP has a lower RMSE in all subjects, and the gap grows as fewer sweeps are used.*
 
-![Bootstrapped ERPs at AFz, Cz and Pz for subject 8](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig6_bootstrap_butterfly.png)
+![Bootstrapped ERPs at AFz, Cz and Pz for subject 8](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/fig6_bootstrap_butterfly.png)
 *Paper, Fig. 6. 600 bootstrapped ERPs (thin lines), their mean and 95 % interval at AFz, Cz and Pz for subject 8, using a) 50 %, b) 20 % and c) 10 % of the sweeps. The eye artifact near 500 ms at AFz in the target class is strongly reduced by ACSTP, even with 8 sweeps. Note: the caption and the text put the target class on top, but the in-figure labels "TARGET"/"NON-TARGET" seem swapped; the artifact and the larger spread appear in the lower block.*
 
 ## Differences between the code and the paper

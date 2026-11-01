@@ -2,9 +2,9 @@
 
 > Images on this wiki load from the repository's `master` branch (`pic/`).
 
-This page mirrors [`TUTORIAL.md`](https://github.com/lkorczowski/acstp/blob/master/TUTORIAL.md) in the repository.
+This page mirrors [`TUTORIAL.md`](https://github.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/blob/master/TUTORIAL.md) in the repository.
 
-This page walks through [`tutorial/script_ACSTP_test.m`](https://github.com/lkorczowski/acstp/blob/master/tutorial/script_ACSTP_test.m) step by step: the data format, the options, what each figure shows and what you should expect. After that, it explains how to prepare your own data and how to choose the masks and the subspace dimensions.
+This page walks through [`tutorial/script_ACSTP_test.m`](https://github.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/blob/master/tutorial/script_ACSTP_test.m) step by step: the data format, the options, what each figure shows and what you should expect. After that, it explains how to prepare your own data and how to choose the masks and the subspace dimensions.
 
 The method itself (equations, notation) is described on the [Algorithm](Algorithm) page. Equation numbers such as (1.15) refer to the paper:
 
@@ -73,7 +73,7 @@ With a single input, `ACSTPshow` computes the overlap-corrected average (`meanOv
 
 The same averages, recomputed in Python from `EEG_ex.mat`, look like this:
 
-![Toy data: arithmetic and regression-based ensemble averages of target and non-target epochs](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/toy_ensemble_averages.png)
+![Toy data: arithmetic and regression-based ensemble averages of target and non-target epochs](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/toy_ensemble_averages.png)
 *`EEG_ex.mat`: arithmetic average (left) and regression-based, overlap-corrected average (right, the one `ACSTPshow(EEG)` draws) of the 80 target (blue) and 400 non-target (orange) 1-s epochs. Recomputed in Python with the same formula as `meanOverlap`. This is not MATLAB output, and `ACSTPshow` uses red for non-target.*
 
 The script draws two observations from it:
@@ -155,7 +155,7 @@ figure
 ACSTPshow(EEG, ACSTPoptions, ACSTPfilter)
 ```
 
-![ACSTPshow Type 1 on EEG_ex.mat](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/1output.PNG)
+![ACSTPshow Type 1 on EEG_ex.mat](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/1output.PNG)
 *Author's output of `ACSTPshow` Type 1 on `EEG_ex.mat`. The exact options of that run are not recorded, so your chosen dimension may differ.*
 
 - **Column 1, "AEA":** the plain arithmetic average (`ACSTPfilter.EA`). Blue = TA, red = NT. The blink at FP1/FP2 around 550 ms dominates the frontal target traces.
@@ -187,7 +187,7 @@ end
 
 This needs EEGLAB and `Standard-10-20-Cap81.locs` (copy it from `data/loc/` to EEGLAB's location folder if needed). You get one figure per class: the temporal patterns (columns of `fullAt`) as time series, and the spatial patterns (columns of `fullAs`) as scalp maps. These are all 16 components, including the ones removed by the subspace reduction. Components above `BestPz` are the ones filtered out. In the paper (Fig. 4, below) they are typically slow drifts or frontal, eye-related activity.
 
-![Spatial and temporal patterns, paper Fig. 4](https://raw.githubusercontent.com/lkorczowski/acstp/master/pic/fig4_cstp_patterns.png)
+![Spatial and temporal patterns, paper Fig. 4](https://raw.githubusercontent.com/lkorczowski/adaptive-common-spatio-temporal-pattern-matlab/master/pic/fig4_cstp_patterns.png)
 *Paper, Fig. 4: the same kind of display for four subjects of the paper's dataset. For subject 8, `P = 14`, so components 15–16 are removed.*
 
 These patterns maximize SNR. They are **not** physiological sources (paper, Discussion).
